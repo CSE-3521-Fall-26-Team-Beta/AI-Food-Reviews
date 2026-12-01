@@ -48,7 +48,9 @@ To fully retrain the models and recalculate everything, delete the `models` and 
 
 # Streamlit App (Local)
 
-To run the streamlit app locally, run `python -m p8_streamlit_local.py` from the repo root.
+From the repository root, install the dependencies and start Streamlit with the same Python interpreter (Ex.: use the command `python -m p8_streamlit_local.py` to start the Streamlit app for the default Python installation).
+
+Enter an English food review and click **Predict Sentiment** to see each model's negative, neutral, or positive prediction. Full results regeneration is only needed when you want to rebuild all training outputs.
 
 # Streamlit App (Production)
 
