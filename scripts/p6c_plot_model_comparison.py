@@ -10,12 +10,12 @@ import pandas as pd
 from lib.constants import (
   DISTILBERT_REPORT_PATH,
   LOGISTIC_REGRESSION_REPORT_PATH,
-  RESULTS_DIR,
+  MODEL_COMPARISON_PATH,
   WORD_EMBEDDINGS_CLASSIFICATION_REPORT_PATH,
   WORD_EMBEDDINGS_METRICS_PATH,
 )
 
-OUTPUT_PATH = Path(f'{RESULTS_DIR}/model_comparison.png')
+OUTPUT_PATH = Path(MODEL_COMPARISON_PATH)
 CLASSES = ['negative', 'neutral', 'positive']
 METRICS = ['Accuracy', 'Macro F1', 'Negative F1', 'Neutral F1', 'Positive F1']
 
@@ -45,38 +45,41 @@ def _baseline_scores():
   return [accuracy, metrics.loc['Majority baseline', 'F1_macro'], 0.0, 0.0, positive_f1]
 
 def main():
-  models = [
-    ('Majority baseline', _baseline_scores(), '#a3a29b'),
-    ('GloVe + Gaussian NB', _word_embedding_scores(), '#2a78d6'),
-    ('TF-IDF + Logistic Regression', _text_report_scores(LOGISTIC_REGRESSION_REPORT_PATH), '#eb6834'),
-    ('DistilBERT + MLP', _text_report_scores(DISTILBERT_REPORT_PATH), '#1baf7a'),
-  ]
-
-  x = np.arange(len(METRICS))
-  width = 0.2
-  fig, ax = plt.subplots(figsize = (9, 4.5), layout = 'constrained')
-  for i, (name, scores, color) in enumerate(models):
-    positions = x + (i - 1.5) * width
-    bars = ax.bar(positions, scores, width * 0.9, label = name, color = color)
-    ax.bar_label(bars, labels = [f'{s:.2f}' for s in scores], fontsize = 7, padding = 2, color = '#444444')
-
-  ax.set(
-    xticks = x,
-    xticklabels = METRICS,
-    ylim = (0, 1.05),
-    ylabel = 'Score on test set',
-    title = 'Model comparison on held-out reviews (9,252 reviews)',
-  )
-  ax.spines[['top', 'right']].set_visible(False)
-  ax.grid(axis = 'y', alpha = 0.2)
-  ax.set_axisbelow(True)
-  ax.legend(loc = 'upper center', bbox_to_anchor = (0.5, -0.1), ncol = 4, frameon = False)
-  OUTPUT_PATH.parent.mkdir(parents = True, exist_ok = True)
-  fig.savefig(OUTPUT_PATH, dpi = 200)
-  plt.close(fig)
-
-  print(pd.DataFrame({name: scores for name, scores, _ in models}, index = METRICS).T.round(3))
-  print(f'Model comparison chart saved to {OUTPUT_PATH}')
+  if not OUTPUT_PATH.exists():
+    models = [
+      ('Majority baseline', _baseline_scores(), '#a3a29b'),
+      ('GloVe + Gaussian NB', _word_embedding_scores(), '#2a78d6'),
+      ('TF-IDF + Logistic Regression', _text_report_scores(LOGISTIC_REGRESSION_REPORT_PATH), '#eb6834'),
+      ('DistilBERT + MLP', _text_report_scores(DISTILBERT_REPORT_PATH), '#1baf7a'),
+    ]
+    
+    x = np.arange(len(METRICS))
+    width = 0.2
+    fig, ax = plt.subplots(figsize = (9, 4.5), layout = 'constrained')
+    for i, (name, scores, color) in enumerate(models):
+      positions = x + (i - 1.5) * width
+      bars = ax.bar(positions, scores, width * 0.9, label = name, color = color)
+      ax.bar_label(bars, labels = [f'{s:.2f}' for s in scores], fontsize = 7, padding = 2, color = '#444444')
+    
+    ax.set(
+      xticks = x,
+      xticklabels = METRICS,
+      ylim = (0, 1.05),
+      ylabel = 'Score on test set',
+      title = 'Model comparison on held-out reviews (9,252 reviews)',
+    )
+    ax.spines[['top', 'right']].set_visible(False)
+    ax.grid(axis = 'y', alpha = 0.2)
+    ax.set_axisbelow(True)
+    ax.legend(loc = 'upper center', bbox_to_anchor = (0.5, -0.1), ncol = 4, frameon = False)
+    OUTPUT_PATH.parent.mkdir(parents = True, exist_ok = True)
+    fig.savefig(OUTPUT_PATH, dpi = 200)
+    plt.close(fig)
+    
+    print(pd.DataFrame({name: scores for name, scores, _ in models}, index = METRICS).T.round(3))
+    print(f'Model comparison chart saved to {OUTPUT_PATH}')
+  else:
+    print(f'Model comparison chart already generated')
 
 if __name__ == '__main__':
   main()
