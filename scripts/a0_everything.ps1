@@ -9,4 +9,5 @@ python -m scripts.p3_feature_engineering
 python -m scripts.p4_word_embeddings
 python -m scripts.p5_logistic_regression
 python -m scripts.p6_distilbert
+python -m scripts.p6c_generate_model_comparison
 python -m scripts.p7_verify_hashes
