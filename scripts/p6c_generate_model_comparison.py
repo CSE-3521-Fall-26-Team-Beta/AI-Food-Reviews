@@ -10,12 +10,15 @@ import pandas as pd
 from lib.constants import (
   DISTILBERT_REPORT_PATH,
   LOGISTIC_REGRESSION_REPORT_PATH,
-  MODEL_COMPARISON_PATH,
+  MODEL_COMPARISON_IMAGE_PATH,
+  MODEL_COMPARISON_DATA_PATH,
   WORD_EMBEDDINGS_CLASSIFICATION_REPORT_PATH,
   WORD_EMBEDDINGS_METRICS_PATH,
 )
+from lib.ml_helpers import print_and_write
 
-OUTPUT_PATH = Path(MODEL_COMPARISON_PATH)
+OUTPUT_TEXT_PATH = Path(MODEL_COMPARISON_DATA_PATH)
+OUTPUT_IMAGE_PATH = Path(MODEL_COMPARISON_IMAGE_PATH)
 CLASSES = ['negative', 'neutral', 'positive']
 METRICS = ['Accuracy', 'Macro F1', 'Negative F1', 'Neutral F1', 'Positive F1']
 
@@ -45,7 +48,7 @@ def _baseline_scores():
   return [accuracy, metrics.loc['Majority baseline', 'F1_macro'], 0.0, 0.0, positive_f1]
 
 def main():
-  if not OUTPUT_PATH.exists():
+  if not OUTPUT_TEXT_PATH.exists():
     models = [
       ('Majority baseline', _baseline_scores(), '#a3a29b'),
       ('GloVe + Gaussian NB', _word_embedding_scores(), '#2a78d6'),
@@ -72,12 +75,17 @@ def main():
     ax.grid(axis = 'y', alpha = 0.2)
     ax.set_axisbelow(True)
     ax.legend(loc = 'upper center', bbox_to_anchor = (0.5, -0.1), ncol = 4, frameon = False)
-    OUTPUT_PATH.parent.mkdir(parents = True, exist_ok = True)
-    fig.savefig(OUTPUT_PATH, dpi = 200)
+    
+    OUTPUT_TEXT_PATH.parent.mkdir(parents = True, exist_ok = True)
+    OUTPUT_IMAGE_PATH.parent.mkdir(parents = True, exist_ok = True)
+    
+    with open(MODEL_COMPARISON_DATA_PATH, 'w') as f:
+      print_and_write(pd.DataFrame({name: scores for name, scores, _ in models}, index = METRICS).T.round(3), file = f)
+    
+    fig.savefig(OUTPUT_IMAGE_PATH, dpi = 200)
     plt.close(fig)
     
-    print(pd.DataFrame({name: scores for name, scores, _ in models}, index = METRICS).T.round(3))
-    print(f'Model comparison chart saved to {OUTPUT_PATH}')
+    print(f'Model comparison chart saved to {OUTPUT_IMAGE_PATH}')
   else:
     print(f'Model comparison chart already generated')
 
