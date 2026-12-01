@@ -79,7 +79,7 @@ def main():
     OUTPUT_TEXT_PATH.parent.mkdir(parents = True, exist_ok = True)
     OUTPUT_IMAGE_PATH.parent.mkdir(parents = True, exist_ok = True)
     
-    with open(MODEL_COMPARISON_DATA_PATH, 'w') as f:
+    with open(MODEL_COMPARISON_DATA_PATH, 'w', newline = '') as f:
       print_and_write(pd.DataFrame({name: scores for name, scores, _ in models}, index = METRICS).T.round(3), file = f)
     
     fig.savefig(OUTPUT_IMAGE_PATH, dpi = 200)

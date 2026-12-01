@@ -1,0 +1,5 @@
+                              Accuracy  Macro F1  Negative F1  Neutral F1  Positive F1
+Majority baseline                0.780     0.292        0.000       0.000        0.876
+GloVe + Gaussian NB              0.789     0.535        0.521       0.198        0.885
+TF-IDF + Logistic Regression     0.784     0.612        0.635       0.315        0.886
+DistilBERT + MLP                 0.885     0.718        0.759       0.442        0.952
