@@ -48,16 +48,9 @@ To fully retrain the models and recalculate everything, delete the `models` and 
 
 # Streamlit App (Local)
 
-From the repository root, install the dependencies and start Streamlit with the same Python interpreter. In PowerShell, if you already have a `.venv`, run:
+From the repository root, install the dependencies and start Streamlit with the same Python interpreter (Ex.: use the command `python -m p8_streamlit_local.py` to start the Streamlit app for the default Python installation).
 
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m streamlit run app.py
-```
-
-If your Python environment is already active, use `python` in place of `.\.venv\Scripts\python.exe`. Open the **Local URL** printed in the terminal (usually `http://localhost:8501`).
-
-Enter an English food review and click **Predict Sentiment** to see each model's negative, neutral, or positive prediction. First-time inference may need internet access to prepare the review sample, download GloVe vectors, and load the DistilBERT base model and tokenizer. See the [data preparation guide](data/downloading_and_sample_gen.md) if you want to prepare the sample and GloVe vectors in advance. Full results regeneration is only needed when you want to rebuild all training outputs.
+Enter an English food review and click **Predict Sentiment** to see each model's negative, neutral, or positive prediction. Full results regeneration is only needed when you want to rebuild all training outputs.
 
 # Streamlit App (Production)
 
