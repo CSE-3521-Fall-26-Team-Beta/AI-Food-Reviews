@@ -10,6 +10,8 @@ results/distilbert_loss_history.csv: Lq6IiEmk7ZAg/6h46o4YlGh+YPKYSfU+qu1qi1Fmhww
 results/distilbert_report.txt: Y3cvdj3xaeQuIgCDg4TrL0cBogEEw9cRWGA+nwNGReo=
 results/feature_engineering_report.txt: hih5Ou71dhcfxApKdhQr5I25ln03J/p93OSOdy+UVlM=
 results/logistic_regression_report.txt: uvi4tprCmhQDpE8TNzp/jAqPPAWXFG/ThMNqDadiJoM=
+results/model_comparison.png: bl82J1YAK8KfN0m10HXSo2+FMJfPIn9W+2XbFGUfPjc=
+results/model_comparison.txt: HvDw5wQJxgXxYtoPy7puzFXNCxZUEM5Y84ZdAczgfLM=
 results/score_distribution.png: kX35Z2sSH7fCyD0o7Gk7u2szlRuV6JDj0efq022ujq8=
 results/word_embedding_report.txt: gNlHPcoZN70x/5KR/Xj2DsOKwxwTr/CNlI6DA/v9IHY=
 results/word_embeddings/classification_report.csv: yTzg+zlJa58J37aE1kxRWY+DC9kfu3E+iwz1aXn8zuI=
